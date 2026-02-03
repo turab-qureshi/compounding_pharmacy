@@ -1,9 +1,9 @@
 <?php
 session_start();
-$servername = "localhost";
-$username = "oswgzpd2_rx_compounding";
-$password = "Pharma123!@#";
-$database = "oswgzpd2_rx_compounding";
+$servername = "xxx";
+$username = "xxx";
+$password = "xxx";
+$database = "xxx";
 $conn = new mysqli($servername, $username, $password, $database);
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
@@ -80,7 +80,7 @@ function faxit($order, $conn){
     for($i = 0; $i < count($api) - 1; $i++){
         $disp .= "<tr>";
         if ($order['order_type'] == "prescription") {
-            $link = "<a href='https://rxcompounding.ca/" . $order['api'] . "'>" . substr($order['api'], 8, strlen($order['api'])) . "</a>";
+            $link = "<a href='https://xxx.ca/" . $order['api'] . "'>" . substr($order['api'], 8, strlen($order['api'])) . "</a>";
             $disp .= "<td style='border-radius: 5px; padding: 3px; border: 1px solid #000;'>".$link."</td>";
         } else {
             $disp .= "<td style='border-radius: 5px; padding: 3px; border: 1px solid #000;'>".$api[$i]."</td>";
@@ -125,7 +125,7 @@ function faxit($order, $conn){
         $disp .= "Pharmacist Name: " . $order['signature_name'] . "<br />";
         $disp .= "Signature Date: " . $order['signature_date'] . "<br />";
         $disp .= "Signature License: " . $order['signature_license'] . "<br />";
-        $disp .= "Signature: <img src='https://rxcompounding.ca/uploads/" . $order['signature_data'] . "' style='width: 200px;' /><br />";
+        $disp .= "Signature: <img src='https://xxx.ca/uploads/" . $order['signature_data'] . "' style='width: 200px;' /><br />";
     }
     return $disp;
 }
@@ -139,7 +139,7 @@ function send_fax($msg){
     $curl_1 = curl_init();
     
     curl_setopt_array($curl_1, array(
-      CURLOPT_URL => 'https://api.humblefax.com/tmpFax',
+      CURLOPT_URL => 'https://api.xxx.com/xxx',
       CURLOPT_RETURNTRANSFER => true,
       CURLOPT_ENCODING => '',
       CURLOPT_MAXREDIRS => 10,
@@ -152,7 +152,7 @@ function send_fax($msg){
              "fromName": "Website",
              "subject": "Order Details",
              "message": "All order details are in the attachment",
-             "companyInfo": "Rx Compounding Pharmacy",
+             "companyInfo": "XXX",
              "fromNumber": 18259023025,
              "recipients": [
                  17807607713
@@ -183,7 +183,7 @@ function send_fax($msg){
     $curl_2 = curl_init();
     
     curl_setopt_array($curl_2, array(
-      CURLOPT_URL => 'https://api.humblefax.com/attachment/' . $id,
+      CURLOPT_URL => 'https://api.xxx.com/xxx/' . $id,
       CURLOPT_RETURNTRANSFER => true,
       CURLOPT_ENCODING => '',
       CURLOPT_MAXREDIRS => 10,
@@ -207,7 +207,7 @@ function send_fax($msg){
     $curl_3 = curl_init();
     
     curl_setopt_array($curl_3, array(
-      CURLOPT_URL => 'https://api.humblefax.com/tmpFax/' . $id . '/send',
+      CURLOPT_URL => 'https://api.xxx.com/xxx/' . $id . '/send',
       CURLOPT_RETURNTRANSFER => true,
       CURLOPT_ENCODING => '',
       CURLOPT_MAXREDIRS => 10,
@@ -240,7 +240,7 @@ function send_fax($msg){
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
         <link rel="manifest" href="/site.webmanifest">
-        <title>Rx Compounding Pharmacy</title>
+        <title>XXX</title>
         <link rel="icon" href="logo.svg">
         <link href="bootstrap.min.css" rel="stylesheet">
         <link href="css/bootstrap-datepicker.min.css" rel="stylesheet">
@@ -300,7 +300,7 @@ function send_fax($msg){
                 text-align: center;
             }
             .bg {
-                background-image: url('compounding.jpg');
+                background-image: url('xxx.jpg');
                 background-color: rgba(0,0,0,0.2);
                 background-blend-mode: darken;
                 color: #fff;
@@ -436,7 +436,7 @@ function send_fax($msg){
             $(document).ready(function(){
                 var d = new Date();
                 var n = d.getFullYear();
-                $("#copyright").html("© Rx Compounding Pharmacy " + n);
+                $("#copyright").html("© XXX " + n);
                 $("a").on('click', function(event) {
                     if (this.hash !== "") {
                         event.preventDefault();
@@ -618,7 +618,7 @@ function send_fax($msg){
 
        <div class="tp">
             <div class="lf">
-                <a href="https://rxcompounding.ca"><img style="height: 60px; margin-top: 10px; margin-bottom: 10px; margin-left: 10px;" src="big_logo.svg" /></a>
+                <a href="https://xxx"><img style="height: 60px; margin-top: 10px; margin-bottom: 10px; margin-left: 10px;" src="big_logo.svg" /></a>
             </div>
             <div class="fl" style="width: 100%;">
                 <div class="tpe" style="display: inline-block; width: 15%;"><a href="#about-us">About Us</a></div>
@@ -679,7 +679,7 @@ function send_fax($msg){
                                 </div>
                                 <div class="carousel-item">
                                     <img class="d-block w-100" src="slider/image_6.png" alt="">
-                                    <h5>QuartetRx Machine</h5>
+                                    <h5>XXX</h5>
                                 </div>
                                 <div class="carousel-item">
                                     <img class="d-block w-100" src="slider/image_7.png" alt="">
@@ -708,12 +708,12 @@ function send_fax($msg){
                     <div class="col-md-8">
                         <h2>About Us</h2>
                         <p>
-                            At Rx Compounding Pharmacy, we provide the highest quality medications customized to the needs of your patients.
-                            Compounding facility, policies and procedures are adapted as per the requirements and standards provided by NAPRA and Alberta College of Pharmacy.
+                            At XXX, we provide the highest quality medications customized to the needs of your patients.
+                            xxx facility, policies and procedures are adapted as per the requirements and standards provided by NAPRA and Alberta College of Pharmacy.
                         </p>
                         <p>
-                            This state of the art, <b>COMPOUNDING-ONLY FACILITY</b> is newly built, where qualified and trained pharmacists perform quality assurance
-                            and quality control at every step of compounding.
+                            This state of the art, <b>xxx-ONLY FACILITY</b> is newly built, where qualified and trained pharmacists perform quality assurance
+                            and quality control at every step of xxx.
                         </p>
                         <p>
                             It is highly important for us to prepare <b>EFFECTIVE</b> medication that reaches <b>EFFICIENTLY</b> to your doorstep,
@@ -787,7 +787,7 @@ function send_fax($msg){
                         Mob: 780-288-3916<br /><br />
                         -->
                         <i class="fas fa-envelope con"></i><br />
-                        <span style="font-size: 90%;">rxcompoundingpharmacy@gmail.com</span>
+                        <span style="font-size: 90%;">xxxpharmacy@gmail.com</span>
                     </div>
                     <div class="col-md-2">
                         <b style="font-size: 24px;">Licensee</b><br />
@@ -810,7 +810,7 @@ function send_fax($msg){
                         9:00 AM - 5:00 PM<br />
                         Saturday - Sunday and Stat Holidays<br />
                         Closed<br /><br />
-                        <small id="emailHelp" class="form-text text-muted">* We are non-community compounding pharmacy. For your compounding needs, please contact your community pharmacist.</small>
+                        <small id="emailHelp" class="form-text text-muted">* We are non-community xxx pharmacy. For your xxx needs, please contact your community pharmacist.</small>
                     </div>
                     <div class="col-md-3">
                         <form action="/#contact-us" method="post">
@@ -836,10 +836,10 @@ function send_fax($msg){
                                 $msg = "Name: " . $_POST['contactName'] . "\n";
                                 $msg .= "Email: " . $_POST['contactEmail'] . "\n";
                                 $msg .= "Message: " . $_POST['contactMessage'];
-                                $headers = "From: admin@rxcompounding.ca" . "\r\n" .
-                                "Reply-To: admin@rxcompounding.ca" . "\r\n" .
+                                $headers = "From: admin@xxx.ca" . "\r\n" .
+                                "Reply-To: admin@xxx.ca" . "\r\n" .
                                 "X-Mailer: PHP/" . phpversion();
-                                mail("pharmacyrxcompounding@gmail.com", "Contact Message", $msg, $headers);
+                                mail("pharmacyxxx@gmail.com", "Contact Message", $msg, $headers);
                                 echo "<script>alert('Your message has been sent to the support team.');</script>";
                             }
                         ?>
@@ -849,7 +849,7 @@ function send_fax($msg){
                 <div class="row">
                     <div class="col-md-1"></div>
                     <div class="col-md-10">
-                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1188.9408287887463!2d-113.47907998688174!3d53.416942579627744!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x53a01c26f7913f91%3A0xc22002db54180570!2s1803%2091%20St%20SW%20%23208%2C%20Edmonton%2C%20AB%20T6X%200W8%2C%20Canada!5e0!3m2!1sen!2s!4v1632414613125!5m2!1sen!2s" style="border:0; position: relative; height: 300px; width: 100%; margin-top:10px;" allowfullscreen="" loading="lazy"></iframe>    
+                        <iframe src="https://www.xxx.com" style="border:0; position: relative; height: 300px; width: 100%; margin-top:10px;" allowfullscreen="" loading="lazy"></iframe>    
                     </div>
                     <div class="col-md-1"></div>
                 </div>
@@ -887,7 +887,7 @@ function send_fax($msg){
                         <b>Address: </b><span>Unit 208, 1803 91 Street SW, Edmonton, Alberta, Canada T6X0W8</span><br />
                         <b>Phone: </b><span>780-760-7712</span><br />
                         <b>Fax: </b><span>780-760-7713</span><br />
-                        <b>Email: </b><span>rxcompoundingpharmacy@gmail.com</span>
+                        <b>Email: </b><span>xxxpharmacy@gmail.com</span>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
@@ -898,7 +898,7 @@ function send_fax($msg){
 
         <div class="tp">
             <div class="lf">
-                <a href="https://rxcompounding.ca"><img style="height: 60px; margin-top: 10px; margin-bottom: 10px; margin-left: 10px;" src="big_logo.svg" /></a>
+                <a href="https://xxx"><img style="height: 60px; margin-top: 10px; margin-bottom: 10px; margin-left: 10px;" src="big_logo.svg" /></a>
             </div>
             <div style="position: absolute; top: 5px; right: 10vw; font-size: 17px;">
                 <span>Welcome <?php echo $_SESSION['customer']; ?></span>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#" data-bs-toggle="modal" data-bs-target="#sectionDetailx">My Profile</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#" data-bs-toggle="modal" data-bs-target="#sectionDetaily">Support</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#" onclick="subform('logout')">Logout</a>
@@ -1020,12 +1020,12 @@ function send_fax($msg){
                         <div class="col-md-8">
                             <h2>About Us</h2>
                             <p>
-                                At Rx Compounding Pharmacy, we provide the highest quality medications customized to the needs of your patients.
-                                Compounding facility, policies and procedures are adapted as per the requirements and standards provided by NAPRA and Alberta College of Pharmacy.
+                                At XXX, we provide the highest quality medications customized to the needs of your patients.
+                                xxx facility, policies and procedures are adapted as per the requirements and standards provided by NAPRA and Alberta College of Pharmacy.
                             </p>
                             <p>
-                                This state of the art, <b>COMPOUNDING-ONLY FACILITY</b> is newly built, where qualified and trained pharmacists perform quality assurance
-                                and quality control at every step of compounding.
+                                This state of the art, <b>xxx-ONLY FACILITY</b> is newly built, where qualified and trained pharmacists perform quality assurance
+                                and quality control at every step of xxx.
                             </p>
                             <p>
                                 It is highly important for us to prepare <b>EFFECTIVE</b> medication that reaches <b>EFFICIENTLY</b> to your doorstep,
@@ -1077,7 +1077,7 @@ function send_fax($msg){
                             Mob: 780-288-3916<br /><br />
                             -->
                             <i class="fas fa-envelope con"></i><br />
-                            <span style="font-size: 90%;">rxcompoundingpharmacy@gmail.com</span>
+                            <span style="font-size: 90%;">xxxpharmacy@gmail.com</span>
                         </div>
                         <div class="col-md-2">
                             <b style="font-size: 24px;">Licensee</b><br />
@@ -1091,7 +1091,7 @@ function send_fax($msg){
                             9:00 AM - 5:00 PM<br />
                             Saturday - Sunday and Stat Holidays<br />
                             Closed<br /><br />
-                            <small id="emailHelp" class="form-text text-muted">* We are non-community compounding pharmacy. For your compounding needs, please contact your community pharmacist.</small>
+                            <small id="emailHelp" class="form-text text-muted">* We are non-community xxx pharmacy. For your xxx needs, please contact your community pharmacist.</small>
                         </div>
                         <div class="col-md-3">
                             <form action="/#contact-us" method="post">
@@ -1117,10 +1117,10 @@ function send_fax($msg){
                                     $msg = "Name: " . $_POST['contactName'] . "\n";
                                     $msg .= "Email: " . $_POST['contactEmail'] . "\n";
                                     $msg .= "Message: " . $_POST['contactMessage'];
-                                    $headers = "From: admin@rxcompounding.ca" . "\r\n" .
-                                    "Reply-To: admin@rxcompounding.ca" . "\r\n" .
+                                    $headers = "From: admin@xxx.ca" . "\r\n" .
+                                    "Reply-To: admin@xxx.ca" . "\r\n" .
                                     "X-Mailer: PHP/" . phpversion();
-                                    mail("pharmacyrxcompounding@gmail.com", "Contact Message", $msg, $headers);
+                                    mail("pharmacyxxx@gmail.com", "Contact Message", $msg, $headers);
                                     echo "<script>alert('Your message has been sent to the support team.');</script>";
                                 }
                             ?>
@@ -1130,7 +1130,7 @@ function send_fax($msg){
                     <div class="row">
                         <div class="col-md-1"></div>
                         <div class="col-md-10">
-                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1188.9408287887463!2d-113.47907998688174!3d53.416942579627744!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x53a01c26f7913f91%3A0xc22002db54180570!2s1803%2091%20St%20SW%20%23208%2C%20Edmonton%2C%20AB%20T6X%200W8%2C%20Canada!5e0!3m2!1sen!2s!4v1632414613125!5m2!1sen!2s" style="border:0; position: relative; height: 300px; width: 100%; margin-top:10px;" allowfullscreen="" loading="lazy"></iframe>    
+                            <iframe src="xxx" style="border:0; position: relative; height: 300px; width: 100%; margin-top:10px;" allowfullscreen="" loading="lazy"></iframe>    
                         </div>
                         <div class="col-md-1"></div>
                     </div>
@@ -1912,13 +1912,13 @@ function send_fax($msg){
                                     $last_id = $conn->insert_id;
                                     $msg = faxit($last_id, $conn);
                                     send_fax($msg);
-                                    $from = "admin@rxcompounding.ca";
-                                    $subject = "Rx Compounding Pharmacy";
+                                    $from = "admin@xxx.ca";
+                                    $subject = "XXX";
                                     $headers = "From: $from"; 
                                     $headers .= "MIME-Version: 1.0\r\n";
                                     $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
-                                    mail("17807607713@efaxsend.com", "Rx Compounding Pharmacy", $msg, $headers, "-f " . $from);
-                                    mail("pharmacyrxcompounding@gmail.com", "Rx Compounding Pharmacy", $msg, $headers, "-f " . $from);
+                                    mail("17807607713@efaxsend.com", "XXX", $msg, $headers, "-f " . $from);
+                                    mail("pharmacyxxx@gmail.com", "XXX", $msg, $headers, "-f " . $from);
                                     if ($res == TRUE) {
                                         echo "<div style='width: 100%; text-align: center;'>";
                                         echo "<h2>Thank you for your order (No. " . $last_id . ")</h2>";
@@ -2718,13 +2718,13 @@ function send_fax($msg){
                                     $last_id = $conn->insert_id;
                                     $msg = faxit($last_id, $conn);
                                     send_fax($msg);
-                                    $from = "admin@rxcompounding.ca";
-                                    $subject = "Rx Compounding Pharmacy";
+                                    $from = "admin@xxx.ca";
+                                    $subject = "XXX";
                                     $headers = "From: $from"; 
                                     $headers .= "MIME-Version: 1.0\r\n";
                                     $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
-                                    mail("17807607713@efaxsend.com", "Rx Compounding Pharmacy", $msg, $headers, "-f " . $from);
-                                    mail("pharmacyrxcompounding@gmail.com", "Rx Compounding Pharmacy", $msg, $headers, "-f " . $from);
+                                    mail("17807607713@efaxsend.com", "XXX", $msg, $headers, "-f " . $from);
+                                    mail("pharmacyxxx@gmail.com", "XXX", $msg, $headers, "-f " . $from);
                                     if ($res == TRUE) {
                                         echo "<div style='width: 100%; text-align: center;'>";
                                         echo "<h2>Thank you for your order (No. " . $last_id . ")</h2>";
@@ -3562,13 +3562,13 @@ function send_fax($msg){
                                     $last_id = $conn->insert_id;
                                     $msg = faxit($last_id, $conn);
                                     send_fax($msg);
-                                    $from = "admin@rxcompounding.ca";
-                                    $subject = "Rx Compounding Pharmacy";
+                                    $from = "admin@xxx.ca";
+                                    $subject = "XXX";
                                     $headers = "From: $from"; 
                                     $headers .= "MIME-Version: 1.0\r\n";
                                     $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
-                                    mail("17807607713@efaxsend.com", "Rx Compounding Pharmacy", $msg, $headers, "-f " . $from);
-                                    mail("pharmacyrxcompounding@gmail.com", "Rx Compounding Pharmacy", $msg, $headers, "-f " . $from);
+                                    mail("17807607713@efaxsend.com", "XXX", $msg, $headers, "-f " . $from);
+                                    mail("pharmacyxxx@gmail.com", "XXX", $msg, $headers, "-f " . $from);
                                     if ($res == TRUE) {
                                         echo "<div style='width: 100%; text-align: center;'>";
                                         echo "<h2>Thank you for your order (No. " . $last_id . ")</h2>";
@@ -4326,13 +4326,13 @@ function send_fax($msg){
                                     $last_id = $conn->insert_id;
                                     $msg = faxit($last_id, $conn);
                                     send_fax($msg);
-                                    $from = "admin@rxcompounding.ca";
-                                    $subject = "Rx Compounding Pharmacy";
+                                    $from = "admin@xxx.ca";
+                                    $subject = "XXX";
                                     $headers = "From: $from"; 
                                     $headers .= "MIME-Version: 1.0\r\n";
                                     $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
-                                    mail("17807607713@efaxsend.com", "Rx Compounding Pharmacy", $msg, $headers, "-f " . $from);
-                                    mail("pharmacyrxcompounding@gmail.com", "Rx Compounding Pharmacy", $msg, $headers, "-f " . $from);
+                                    mail("17807607713@efaxsend.com", "XXX", $msg, $headers, "-f " . $from);
+                                    mail("pharmacyxxx@gmail.com", "XXX", $msg, $headers, "-f " . $from);
                                     if ($res == TRUE) {
                                         echo "<div style='width: 100%; text-align: center;'>";
                                         echo "<h2>Thank you for your order (No. " . $last_id . ")</h2>";
@@ -5039,13 +5039,13 @@ function send_fax($msg){
                                     $last_id = $conn->insert_id;
                                     $msg = faxit($last_id, $conn);
                                     send_fax($msg);
-                                    $from = "admin@rxcompounding.ca";
-                                    $subject = "Rx Compounding Pharmacy";
+                                    $from = "admin@xxx.ca";
+                                    $subject = "XXX";
                                     $headers = "From: $from"; 
                                     $headers .= "MIME-Version: 1.0\r\n";
                                     $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
-                                    mail("17807607713@efaxsend.com", "Rx Compounding Pharmacy", $msg, $headers, "-f " . $from);
-                                    mail("pharmacyrxcompounding@gmail.com", "Rx Compounding Pharmacy", $msg, $headers, "-f " . $from);
+                                    mail("17807607713@efaxsend.com", "XXX", $msg, $headers, "-f " . $from);
+                                    mail("pharmacyxxx@gmail.com", "XXX", $msg, $headers, "-f " . $from);
                                     if ($res == TRUE) {
                                         echo "<div style='width: 100%; text-align: center;'>";
                                         echo "<h2>Thank you for your order (No. " . $last_id . ")</h2>";
@@ -5781,13 +5781,13 @@ function send_fax($msg){
                                     $last_id = $conn->insert_id;
                                     $msg = faxit($last_id, $conn);
                                     send_fax($msg);
-                                    $from = "admin@rxcompounding.ca";
-                                    $subject = "Rx Compounding Pharmacy";
+                                    $from = "admin@xxx.ca";
+                                    $subject = "XXX";
                                     $headers = "From: $from"; 
                                     $headers .= "MIME-Version: 1.0\r\n";
                                     $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
-                                    mail("17807607713@efaxsend.com", "Rx Compounding Pharmacy", $msg, $headers, "-f " . $from);
-                                    mail("pharmacyrxcompounding@gmail.com", "Rx Compounding Pharmacy", $msg, $headers, "-f " . $from);
+                                    mail("17807607713@efaxsend.com", "XXX", $msg, $headers, "-f " . $from);
+                                    mail("pharmacyxxx@gmail.com", "XXX", $msg, $headers, "-f " . $from);
                                     if ($res == TRUE) {
                                         echo "<div style='width: 100%; text-align: center;'>";
                                         echo "<h2>Thank you for your order (No. " . $last_id . ")</h2>";
@@ -6031,13 +6031,13 @@ function send_fax($msg){
                                     $last_id = $conn->insert_id;
                                     $msg = faxit($last_id, $conn);
                                     send_fax($msg);
-                                    $from = "admin@rxcompounding.ca";
-                                    $subject = "Rx Compounding Pharmacy";
+                                    $from = "admin@xxx.ca";
+                                    $subject = "XXX";
                                     $headers = "From: $from"; 
                                     $headers .= "MIME-Version: 1.0\r\n";
                                     $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
-                                    mail("17807607713@efaxsend.com", "Rx Compounding Pharmacy", $msg, $headers, "-f " . $from);
-                                    mail("pharmacyrxcompounding@gmail.com", "Rx Compounding Pharmacy", $msg, $headers, "-f " . $from);
+                                    mail("17807607713@efaxsend.com", "XXX", $msg, $headers, "-f " . $from);
+                                    mail("pharmacyxxx@gmail.com", "XXX", $msg, $headers, "-f " . $from);
                                     if ($res == TRUE) {
                                     echo "<div style='width: 100%; text-align: center;'>";
                                     echo "<h2>Thank you for your order (No. " . $last_id . ")</h2>";
@@ -6162,13 +6162,13 @@ function send_fax($msg){
                                     $last_id = $conn->insert_id;
                                     $msg = faxit($last_id, $conn);
                                     send_fax($msg);
-                                    $from = "admin@rxcompounding.ca";
-                                    $subject = "Rx Compounding Pharmacy";
+                                    $from = "admin@xxx.ca";
+                                    $subject = "XXX";
                                     $headers = "From: $from"; 
                                     $headers .= "MIME-Version: 1.0\r\n";
                                     $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
-                                    mail("17807607713@efaxsend.com", "Rx Compounding Pharmacy", $msg, $headers, "-f " . $from);
-                                    mail("pharmacyrxcompounding@gmail.com", "Rx Compounding Pharmacy", $msg, $headers, "-f " . $from);
+                                    mail("17807607713@efaxsend.com", "XXX", $msg, $headers, "-f " . $from);
+                                    mail("pharmacyxxx@gmail.com", "XXX", $msg, $headers, "-f " . $from);
                                     if ($res == TRUE) {
                                         echo "<div style='width: 100%; text-align: center;'>";
                                         echo "<h2>Thank you for your order (No. " . $last_id . ")</h2>";
@@ -6417,7 +6417,7 @@ function send_fax($msg){
         
         <div class="tp">
             <div class="row lf">
-                <a href="https://rxcompounding.ca"><img style="height: 60px; margin-top: 10px; margin-bottom: 10px; margin-left: 10px;" src="big_logo.svg" /></a>
+                <a href="https://xxx"><img style="height: 60px; margin-top: 10px; margin-bottom: 10px; margin-left: 10px;" src="big_logo.svg" /></a>
             </div>
             <div style="position: absolute; top: 5px; right: 10vw; font-size: 17px;">
                 <span>Welcome <?php echo $_SESSION['admin']; ?></span>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#" onclick="subform('logout')">Logout</a>
@@ -9056,7 +9056,7 @@ function send_fax($msg){
 mysqli_close($conn);
 ?>
 <script>
-    var url = 'https://dev2-wati-integration-service.clare.ai/ShopifyWidget/shopifyWidget.js?70415';
+    var url = 'https://xxx';
     var s = document.createElement('script');
     s.type = 'text/javascript';
     s.async = true;
@@ -9074,9 +9074,9 @@ mysqli_close($conn);
             "position":"right"
         },
         "brandSetting":{
-            "brandName":"Rx Compounding",
+            "brandName":"xxx",
             "brandSubTitle":"",
-            "brandImg":"https://www.wati.io/wp-content/uploads/2023/04/Wati-logo.svg",
+            "brandImg":"https://xxx.svg",
             "welcomeText":"Hi there!\nHow can I help you?",
             "messageText":"Hello, %0A I have a question about {{page_link}}",
             "backgroundColor":"#00e785",
